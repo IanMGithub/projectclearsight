@@ -140,14 +140,21 @@ export function ImageChallenge() {
           />
         ) : (
           <>
-            <h1 className="section-heading" id="challenge-heading">
-              Can you spot the real photograph?
-            </h1>
+            <header className="page-header page-header-focus">
+              <div className="section-rule" aria-hidden="true" />
+              <h1 className="section-heading" id="challenge-heading">
+                Can you spot the real photograph?
+              </h1>
+              <div className="page-header-clarity" aria-hidden="true">
+                <span />
+              </div>
+            </header>
             {phase === "intro" ? (
               <Intro hasPairs={readyPairs.length > 0} onStart={start} />
             ) : null}
             {round && (phase === "answering" || phase === "feedback") ? (
               <Round
+                key={round.pairId}
                 round={round}
                 index={index}
                 total={total}
@@ -241,7 +248,7 @@ function Round({
   const progress = `${((index + 1) / total) * 100}%`;
 
   return (
-    <div className="challenge-round">
+    <div className="challenge-round challenge-round-enter">
       <h2 ref={headingRef} tabIndex={-1}>
         Round {index + 1} of {total}
       </h2>

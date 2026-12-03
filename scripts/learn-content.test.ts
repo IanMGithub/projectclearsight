@@ -3,16 +3,43 @@ import { articles, articlesNewestFirst, formatArticleDate } from "../src/content
 import { currentPage, mission, navigation, purpose } from "../src/content/site.ts";
 
 assert.equal(formatArticleDate("2026-10-31"), "October 31, 2026");
-assert.equal(articles.length, 5);
+assert.equal(formatArticleDate("2026-11-15"), "November 15, 2026");
+assert.equal(articles.length, 10);
 assert.deepEqual(
   articles.map((article) => article.publishedDate),
-  ["2026-10-31", "2026-10-31", "2026-10-31", "2026-10-31", "2026-10-31"],
+  [
+    "2026-10-31",
+    "2026-10-31",
+    "2026-10-31",
+    "2026-10-31",
+    "2026-10-31",
+    "2026-11-15",
+    "2026-11-15",
+    "2026-11-15",
+    "2026-11-15",
+    "2026-11-15",
+  ],
 );
 
 const ordered = articlesNewestFirst(articles);
 assert.deepEqual(
   ordered.map((article) => article.id),
-  articles.map((article) => article.id),
+  [
+    "ai-image-problem",
+    "think-before-you-share",
+    "manipulating-emotions",
+    "deepfakes",
+    "correct-without-argument",
+    "spot-ai-images",
+    "verify-claims",
+    "believe",
+    "before-you-share",
+    "correct-misinformation",
+  ],
+);
+assert.deepEqual(
+  ordered.filter((article) => article.publishedDate === "2026-11-15").map((article) => article.id),
+  articles.filter((article) => article.publishedDate === "2026-11-15").map((article) => article.id),
   "equal dates keep the supplied order",
 );
 

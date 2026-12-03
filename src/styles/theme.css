@@ -27,4 +27,11 @@
   --wrap: min(1120px, calc(100% - 2.5rem));
   --section-space: clamp(4.25rem, 8vw, 6.5rem);
   --focus-ring: 2px solid var(--color-blue);
+  /* Shared motion. Prefer transform and opacity; limit blur to small focus panels. */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 180ms;
+  --motion-reveal: 420ms;
+  --motion-focus: 1000ms;
+  --motion-count: 1000ms;
+  --motion-distance: 14px;
 }

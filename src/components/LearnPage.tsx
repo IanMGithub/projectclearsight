@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { articles, articlesNewestFirst } from "../content/articles.ts";
 import { learnMeta, learnPage } from "../content/learn.ts";
 import { ArticleCard } from "./ArticleCard.tsx";
+import { Reveal } from "./Reveal.tsx";
 
 const orderedArticles = articlesNewestFirst(articles);
 
@@ -33,8 +34,14 @@ export function LearnPage() {
   return (
     <article className="section learn">
       <div className="wrap">
-        <h1 className="section-heading">{learnPage.title}</h1>
-        <p className="learn-intro">{learnPage.support}</p>
+        <header className="page-header page-header-focus">
+          <div className="section-rule" aria-hidden="true" />
+          <h1 className="section-heading">{learnPage.title}</h1>
+          <p className="learn-intro">{learnPage.support}</p>
+          <div className="page-header-clarity" aria-hidden="true">
+            <span />
+          </div>
+        </header>
 
         <details className="learn-disclosure">
           <summary>
@@ -60,21 +67,27 @@ export function LearnPage() {
         </details>
 
         <section className="learn-articles" aria-labelledby="articles-heading">
-          <h2 id="articles-heading">{learnPage.articles.heading}</h2>
-          <p className="learn-support">{learnPage.articles.support}</p>
+          <Reveal>
+            <h2 id="articles-heading">{learnPage.articles.heading}</h2>
+            <p className="learn-support">{learnPage.articles.support}</p>
+          </Reveal>
           <ul className="article-grid">
             {orderedArticles.map((article, index) => (
-              <ArticleCard key={article.id} article={article} loading={index < 3 ? "eager" : "lazy"} />
+              <Reveal as="li" key={article.id} delayMs={(index % 3) * 60}>
+                <ArticleCard article={article} loading={index < 3 ? "eager" : "lazy"} />
+              </Reveal>
             ))}
           </ul>
         </section>
 
         <section className="learn-practice" aria-labelledby="practice-heading">
-          <h2 id="practice-heading">{learnPage.practice.heading}</h2>
-          <p className="learn-support">{learnPage.practice.support}</p>
-          <a className="button" href={learnPage.practice.href}>
-            {learnPage.practice.cta}
-          </a>
+          <Reveal delayMs={40}>
+            <h2 id="practice-heading">{learnPage.practice.heading}</h2>
+            <p className="learn-support">{learnPage.practice.support}</p>
+            <a className="button" href={learnPage.practice.href}>
+              {learnPage.practice.cta}
+            </a>
+          </Reveal>
         </section>
       </div>
     </article>

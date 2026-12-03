@@ -4,6 +4,7 @@ import {
   survey,
   surveyUpdateNote,
 } from "../content/site.ts";
+import { Reveal } from "./Reveal.tsx";
 
 export function InstructionGap() {
   const disclosure = instructionGapDisclosure(survey);
@@ -12,7 +13,7 @@ export function InstructionGap() {
   return (
     <>
       <section className="instruction-gap" aria-labelledby="instruction-gap-heading">
-        <div className="instruction-gap-inner">
+        <Reveal className="instruction-gap-inner gap-reveal">
           <h2 id="instruction-gap-heading">{instructionGapCopy.heading}</h2>
           <p className="gap-figure">
             <span className="gap-only">{survey.instructionGap.lead}</span>
@@ -24,7 +25,7 @@ export function InstructionGap() {
           {survey.status !== "draft" ? (
             <p className="gap-disclosure">{survey.instructionGap.context}</p>
           ) : null}
-        </div>
+        </Reveal>
       </section>
       {note ? (
         <div className="survey-note-wrap">
