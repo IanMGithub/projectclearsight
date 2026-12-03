@@ -207,7 +207,7 @@ export const pillars = {
       label: "Learn Together",
       title: "Put your thinking into practice.",
       description:
-        "An in-person workshop had 35 registrations and 35 participants.",
+        "An in-person workshop had 35 registrations and 35 participants, the same number of people who signed up and who came to practice what they saw online.",
       available: false,
       url: null,
       internalPath: null,
