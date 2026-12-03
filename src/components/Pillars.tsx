@@ -2,12 +2,14 @@ import { pillars } from "../content/site.ts";
 import { openDestination } from "../content/links.ts";
 import { ExternalLink } from "./ExternalLink.tsx";
 import { Reveal } from "./Reveal.tsx";
+import { SectionLabel } from "./SectionLabel.tsx";
 
 export function Pillars() {
   return (
     <section className="section pillars" id={pillars.id} aria-labelledby="pillars-heading">
       <div className="wrap">
         <Reveal>
+          <SectionLabel index="03" label="How you can learn" />
           <div className="section-rule" aria-hidden="true" />
           <h2 className="section-heading" id="pillars-heading">
             {pillars.heading}
@@ -25,7 +27,9 @@ export function Pillars() {
                 key={item.id}
                 delayMs={70 + index * 80}
               >
-                <p className="pillar-index">{index + 1}</p>
+                <p className="pillar-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
                 <p className="pillar-label">{item.label}</p>
                 <h3>{item.title}</h3>
                 <p className="pillar-description">{item.description}</p>

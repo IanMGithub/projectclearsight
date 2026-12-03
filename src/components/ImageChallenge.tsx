@@ -13,6 +13,8 @@ import {
   type SubmittedAnswer,
 } from "../content/challenge.ts";
 import { ExternalLink } from "./ExternalLink.tsx";
+import { SectionLabel } from "./SectionLabel.tsx";
+import { ViewfinderCorners } from "./ViewfinderCorners.tsx";
 
 type Phase = "intro" | "answering" | "feedback" | "results";
 type LoadState = "loading" | "ready" | "error";
@@ -140,14 +142,12 @@ export function ImageChallenge() {
           />
         ) : (
           <>
-            <header className="page-header page-header-focus">
+            <header className="page-header">
+              <SectionLabel index="01" label="Test" />
               <div className="section-rule" aria-hidden="true" />
               <h1 className="section-heading" id="challenge-heading">
                 Can you spot the real photograph?
               </h1>
-              <div className="page-header-clarity" aria-hidden="true">
-                <span />
-              </div>
             </header>
             {phase === "intro" ? (
               <Intro hasPairs={readyPairs.length > 0} onStart={start} />
@@ -278,6 +278,7 @@ function Round({
                   className={selected ? "challenge-choice is-selected" : "challenge-choice"}
                 >
                   <span className="challenge-frame">
+                    <ViewfinderCorners />
                     <img
                       key={`${image.id}-${attempt}`}
                       src={image.src}
@@ -456,6 +457,7 @@ function Review({ answers }: { answers: readonly SubmittedAnswer[] }) {
             {answer.images.map((image, imageIndex) => (
               <figure key={image.id} className="challenge-choice">
                 <span className="challenge-frame">
+                  <ViewfinderCorners />
                   <img src={image.src} width={image.width} height={image.height} alt={image.alt} />
                 </span>
                 <figcaption>

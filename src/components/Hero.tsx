@@ -1,11 +1,8 @@
 import { brand, heroActions } from "../content/site.ts";
 import { Logo } from "./Brand.tsx";
+import { InspectedPost } from "./InspectedPost.tsx";
 
-/**
- * Hero copy stays fully visible without waiting on JS.
- * The adjacent panel uses a one-shot blur-to-clarity motif (logo-derived geometry).
- * Challenge photographs are not used here so the panel never reads as a claim example.
- */
+/** Hero copy is always visible. The illustration is decorative and animates once when motion is allowed. */
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="site-title">
@@ -24,14 +21,8 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className="hero-focus" aria-hidden="true">
-          <div className="hero-focus-frame">
-            <div className="hero-focus-panel">
-              <span className="hero-focus-soft" />
-              <span className="hero-focus-sharp" />
-              <span className="hero-focus-mark" />
-            </div>
-          </div>
+        <div className="hero-visual">
+          <InspectedPost />
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { draftSurveyNotice, problem, survey, surveyFraming } from "../content/site.ts";
 import { useCountUp } from "../hooks/useCountUp.ts";
 import { Reveal } from "./Reveal.tsx";
+import { SectionLabel } from "./SectionLabel.tsx";
 
 function StatValue({ percent }: { percent: number }) {
   const { ref, display } = useCountUp(percent);
@@ -17,6 +18,7 @@ export function Problem() {
     <section className="section problem" id={problem.id} aria-labelledby="problem-heading">
       <div className="wrap">
         <Reveal>
+          <SectionLabel index="01" label="The problem" />
           <div className="section-rule" aria-hidden="true" />
           <h2 className="section-heading" id="problem-heading">
             {problem.heading}

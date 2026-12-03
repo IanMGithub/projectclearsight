@@ -11,27 +11,34 @@
   --color-navy: #082041;
   --color-navy-hover: #0c305f;
   --color-blue: #12539f;
-  --color-ink: #1c3348;
+  --color-ink: #1a2c3d;
   --color-muted: #3d4f63;
-  --color-bg: #f4f6f8;
+  --color-bg: #f3f2ee;
   --color-surface: #ffffff;
-  --color-line: #dde3ea;
+  --color-line: #d7dbe1;
   --color-notice-bg: #e7eef8;
   --color-on-navy: #ffffff;
   --color-on-navy-soft: #e4edf7;
-  /* Logo wordmark is a bold geometric sans (Montserrat). */
-  --font-serif: "Montserrat Variable", Montserrat, "Avenir Next", "Segoe UI", sans-serif;
+  --color-caption: #9aa5b2;
+  /* Display: Source Serif 4. UI/body: Montserrat (logo wordmark). */
+  --font-display: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-serif: var(--font-display);
   --font-sans: "Montserrat Variable", Montserrat, "Avenir Next", "Segoe UI", sans-serif;
   --header-height: 4.5rem;
-  --radius: 10px;
+  --radius: 8px;
   --wrap: min(1120px, calc(100% - 2.5rem));
   --section-space: clamp(4.25rem, 8vw, 6.5rem);
   --focus-ring: 2px solid var(--color-blue);
-  /* Shared motion. Prefer transform and opacity; limit blur to small focus panels. */
+  --hairline: 1px solid var(--color-line);
+  --bracket-size: 0.85rem;
+  --bracket-weight: 1.5px;
+  /* Shared motion. Prefer transform and opacity; limit blur to small focus areas. */
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-fast: 180ms;
   --motion-reveal: 420ms;
   --motion-focus: 1000ms;
   --motion-count: 1000ms;
   --motion-distance: 14px;
+  --motion-annotation: 300ms;
+  --motion-annotation-stagger: 200ms;
 }

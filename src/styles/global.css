@@ -40,13 +40,21 @@ ul {
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
 h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-weight: 700;
   color: var(--color-navy);
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -205,7 +213,11 @@ main:focus {
 }
 
 .hero {
+  position: relative;
   padding: clamp(2.5rem, 6vw, 4.25rem) 0 clamp(2.25rem, 5vw, 3.5rem);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(rgba(8, 32, 65, 0.07) 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
 }
 
 .hero-layout {
@@ -225,14 +237,14 @@ main:focus {
 
 .hero h1 {
   font-size: clamp(3.15rem, 7vw, 4.75rem);
-  line-height: 1.05;
+  line-height: 1.02;
 }
 
 .hero-catch {
   max-width: 22em;
   margin-top: 1.1rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
   font-weight: 600;
   line-height: 1.35;
   color: var(--color-navy);
@@ -253,91 +265,48 @@ main:focus {
   margin-top: 1.6rem;
 }
 
-/* Flat logo-derived geometry: soft → sharp once on load. Not a content claim. */
-.hero-focus {
-  justify-self: stretch;
-  width: min(100%, 22rem);
+.hero-visual {
+  width: min(100%, 24rem);
   margin-inline: auto;
-}
-
-.hero-focus-frame {
-  aspect-ratio: 4 / 5;
-  padding: 0.85rem;
-  border: 1px solid var(--color-line);
-  border-radius: calc(var(--radius) + 2px);
-  background: var(--color-surface);
-}
-
-.hero-focus-panel {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--color-navy);
-}
-
-.hero-focus-soft,
-.hero-focus-sharp,
-.hero-focus-mark {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-focus-soft {
-  background: var(--color-navy);
-}
-
-.hero-focus-sharp {
-  inset: 18% auto auto 18%;
-  width: 28%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-blue);
-}
-
-.hero-focus-mark {
-  inset: auto 14% 16% 14%;
-  height: 3px;
-  background: var(--color-on-navy);
-  opacity: 0.9;
+  min-width: 0;
 }
 
 .section-rule {
   width: 2.75rem;
-  height: 3px;
-  margin-bottom: 1.15rem;
+  height: 1px;
+  margin-bottom: 1rem;
   background: var(--color-blue);
+}
+
+.section-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+  color: var(--color-blue);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-label-rule {
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.section-label-on-navy {
+  color: var(--color-on-navy-soft);
+  justify-content: center;
 }
 
 .page-header {
   position: relative;
   max-width: 42rem;
-}
-
-.page-header-focus .page-header-clarity {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 0.35rem;
-  width: 3.5rem;
-  height: 3.5rem;
-  pointer-events: none;
-}
-
-@media (min-width: 720px) {
-  .page-header-focus .page-header-clarity {
-    display: block;
-  }
-}
-
-.page-header-clarity span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 2px solid var(--color-blue);
-  border-radius: 50%;
-  opacity: 0.35;
 }
 
 .mission-layout {
@@ -351,13 +320,13 @@ main:focus {
 }
 
 .mission-index {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(3.5rem, 8vw, 5.5rem);
-  font-weight: 700;
+  font-weight: 650;
   line-height: 0.85;
   letter-spacing: -0.05em;
   color: var(--color-blue);
-  opacity: 0.18;
+  opacity: 0.16;
 }
 
 .mission-pull {
@@ -365,12 +334,246 @@ main:focus {
   margin: 0.75rem 0 0;
   padding: 0;
   border: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.2rem, 2.2vw, 1.45rem);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.02em;
   color: var(--color-navy);
+}
+
+.viewfinder {
+  position: absolute;
+  inset: 0.35rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.viewfinder-corner {
+  position: absolute;
+  width: var(--bracket-size);
+  height: var(--bracket-size);
+  border-color: var(--color-blue);
+  border-style: solid;
+}
+
+.viewfinder-tl {
+  top: 0;
+  left: 0;
+  border-width: var(--bracket-weight) 0 0 var(--bracket-weight);
+}
+
+.viewfinder-tr {
+  top: 0;
+  right: 0;
+  border-width: var(--bracket-weight) var(--bracket-weight) 0 0;
+}
+
+.viewfinder-bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 var(--bracket-weight) var(--bracket-weight);
+}
+
+.viewfinder-br {
+  right: 0;
+  bottom: 0;
+  border-width: 0 var(--bracket-weight) var(--bracket-weight) 0;
+}
+
+.viewfinder-hover {
+  opacity: 0;
+}
+
+.inspected-post {
+  position: relative;
+  margin: 0;
+  padding: 0.35rem 0.15rem 0;
+}
+
+.inspected-post-card {
+  position: relative;
+  z-index: 1;
+  padding: 0.85rem;
+  border: var(--hairline);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: 0 1px 0 rgba(8, 32, 65, 0.04);
+}
+
+.inspected-post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.inspected-avatar {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-line);
+}
+
+.inspected-meta {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.inspected-line {
+  display: block;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.inspected-line-short {
+  width: 42%;
+}
+
+.inspected-line-tiny {
+  width: 28%;
+}
+
+.inspected-line-long {
+  width: 88%;
+}
+
+.inspected-line-medium {
+  width: 62%;
+}
+
+.inspected-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 2px);
+  background: #dfe6ee;
+  aspect-ratio: 8 / 5;
+}
+
+.inspected-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.inspected-caption-bars {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+}
+
+.inspected-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.inspected-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 9.5rem;
+}
+
+.inspected-note-label {
+  padding: 0.2rem 0.4rem;
+  border: var(--hairline);
+  border-radius: 2px;
+  background: var(--color-surface);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.inspected-note-line {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1px;
+  background: var(--color-blue);
+  transform-origin: left center;
+}
+
+.inspected-note-source {
+  top: 18%;
+  right: -0.15rem;
+  flex-direction: row-reverse;
+}
+
+.inspected-note-source .inspected-note-line {
+  transform-origin: right center;
+}
+
+.inspected-note-when {
+  top: 48%;
+  left: -0.15rem;
+}
+
+.inspected-note-context {
+  bottom: 18%;
+  right: -0.15rem;
+  flex-direction: row-reverse;
+}
+
+.inspected-note-context .inspected-note-line {
+  transform-origin: right center;
+}
+
+.inspected-credit {
+  margin-top: 0.7rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.closing-strip {
+  border-top: var(--hairline);
+  background: var(--color-surface);
+  padding: clamp(2.75rem, 6vw, 4rem) 0;
+}
+
+.closing-strip-inner {
+  max-width: 40rem;
+}
+
+.closing-strip h2 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.closing-strip p {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.closing-strip .button {
+  margin-top: 1.2rem;
+}
+
+.takeaway-index {
+  margin-bottom: 0.35rem;
+  color: var(--color-blue);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.takeaway-step {
+  padding-top: 0.35rem;
+  border-top: var(--hairline);
 }
 
 .button {
@@ -446,11 +649,11 @@ main:focus {
 
 .stat-value {
   display: inline-block;
-  padding-bottom: 0.7rem;
-  border-bottom: 2px solid var(--color-blue);
-  font-family: var(--font-serif);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-blue);
+  font-family: var(--font-display);
   font-size: clamp(3.4rem, 6vw, 4.6rem);
-  font-weight: 700;
+  font-weight: 650;
   line-height: 0.9;
   letter-spacing: -0.04em;
   color: var(--color-navy);
@@ -505,12 +708,26 @@ main:focus {
   font-weight: 700;
 }
 
+.gap-percent-frame {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.85rem;
+}
+
+.gap-percent-frame .viewfinder {
+  inset: 0;
+}
+
+.gap-percent-frame .viewfinder-corner {
+  border-color: var(--color-on-navy);
+}
+
 .gap-percent {
   display: block;
-  margin-top: 0.15rem;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.75rem, 10vw, 6.5rem);
-  font-weight: 700;
+  font-weight: 650;
   line-height: 0.9;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -581,16 +798,18 @@ main:focus {
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  padding: 1.15rem 1.15rem 1.25rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
+  padding: 1.2rem 0 0;
+  border-top: var(--hairline);
   background: transparent;
+}
+
+.pillar-linked {
+  padding-inline: 0;
 }
 
 .pillar-linked:hover,
 .pillar-linked:focus-within {
-  border-color: var(--color-line);
-  background: var(--color-surface);
+  border-top-color: var(--color-blue);
 }
 
 .pillar:not(.pillar-linked) {
@@ -598,9 +817,10 @@ main:focus {
 }
 
 .pillar-index {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--color-blue);
 }
 
@@ -791,11 +1011,16 @@ main:focus {
 }
 
 .challenge-frame {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   aspect-ratio: 1;
   background: var(--color-bg);
+}
+
+.challenge-frame .viewfinder {
+  inset: 0.45rem;
 }
 
 .challenge-frame img {
@@ -1047,10 +1272,15 @@ main:focus {
 }
 
 .article-card-media {
+  position: relative;
   aspect-ratio: 3 / 2;
   width: 100%;
   background: var(--color-bg);
   overflow: hidden;
+}
+
+.article-card-media .viewfinder {
+  inset: 0.45rem;
 }
 
 .article-card-media img {
@@ -1185,8 +1415,9 @@ main:focus {
     gap: clamp(2.5rem, 6vw, 4.5rem);
   }
 
-  .hero-focus {
+  .hero-visual {
     width: 100%;
+    max-width: 26rem;
     margin-inline: 0;
     justify-self: end;
   }
@@ -1460,14 +1691,6 @@ main:focus {
     transform var(--motion-reveal) var(--motion-ease);
 }
 
-.js-motion .hero-focus-panel {
-  animation: clarity-focus var(--motion-focus) var(--motion-ease) both;
-}
-
-.js-motion .page-header-clarity span {
-  animation: clarity-focus var(--motion-focus) var(--motion-ease) both;
-}
-
 .js-motion .gap-reveal:not(.is-revealed) {
   opacity: 0;
 }
@@ -1482,14 +1705,72 @@ main:focus {
   animation: round-fade var(--motion-reveal) var(--motion-ease) both;
 }
 
+.js-motion .inspected-scene {
+  animation: clarity-focus var(--motion-focus) var(--motion-ease) both;
+}
+
+.js-motion .inspected-note {
+  opacity: 0;
+  animation: note-fade var(--motion-annotation) var(--motion-ease) both;
+}
+
+.js-motion .inspected-note-source {
+  animation-delay: 120ms;
+}
+
+.js-motion .inspected-note-when {
+  animation-delay: calc(120ms + var(--motion-annotation-stagger));
+}
+
+.js-motion .inspected-note-context {
+  animation-delay: calc(120ms + (2 * var(--motion-annotation-stagger)));
+}
+
+.js-motion .inspected-note-line {
+  transform: scaleX(0);
+  animation: note-line var(--motion-annotation) var(--motion-ease) both;
+}
+
+.js-motion .inspected-note-source .inspected-note-line {
+  animation-delay: 120ms;
+}
+
+.js-motion .inspected-note-when .inspected-note-line {
+  animation-delay: calc(120ms + var(--motion-annotation-stagger));
+}
+
+.js-motion .inspected-note-context .inspected-note-line {
+  animation-delay: calc(120ms + (2 * var(--motion-annotation-stagger)));
+}
+
 @keyframes clarity-focus {
   from {
-    filter: blur(10px);
-    opacity: 0.72;
+    filter: blur(8px);
+    opacity: 0.78;
   }
   to {
     filter: blur(0);
     opacity: 1;
+  }
+}
+
+@keyframes note-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes note-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -1503,20 +1784,60 @@ main:focus {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .js-motion .article-card-media img {
-    filter: blur(1.25px);
-    transition: filter var(--motion-reveal) var(--motion-ease);
+  .viewfinder-hover {
+    transition: opacity var(--motion-fast) var(--motion-ease);
   }
 
-  .js-motion .article-card:hover .article-card-media img,
-  .js-motion .article-card:focus-visible .article-card-media img {
-    filter: blur(0);
+  .article-card:hover .viewfinder-hover,
+  .article-card:focus-visible .viewfinder-hover {
+    opacity: 1;
   }
 
   .pillar-linked {
-    transition:
-      border-color var(--motion-fast) var(--motion-ease),
-      background-color var(--motion-fast) var(--motion-ease);
+    transition: border-top-color var(--motion-fast) var(--motion-ease);
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .viewfinder-hover {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 720px) {
+  .inspected-note-label {
+    white-space: normal;
+  }
+
+  .inspected-note-source,
+  .inspected-note-context {
+    right: 0;
+  }
+
+  .inspected-note-when {
+    left: 0;
+  }
+
+  .inspected-notes {
+    position: static;
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+  }
+
+  .inspected-note {
+    position: static;
+    max-width: none;
+  }
+
+  .inspected-note-source,
+  .inspected-note-context {
+    flex-direction: row;
+  }
+
+  .inspected-note-source .inspected-note-line,
+  .inspected-note-context .inspected-note-line {
+    transform-origin: left center;
   }
 }
 
@@ -1525,10 +1846,10 @@ main:focus {
   .js-motion .reveal.is-revealed,
   .js-motion .gap-reveal:not(.is-revealed),
   .js-motion .gap-reveal.is-revealed,
-  .js-motion .hero-focus-panel,
-  .js-motion .page-header-clarity span,
   .js-motion .challenge-round-enter,
-  .js-motion .article-card-media img {
+  .js-motion .inspected-scene,
+  .js-motion .inspected-note,
+  .js-motion .inspected-note-line {
     opacity: 1;
     transform: none;
     filter: none;

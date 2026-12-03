@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { formatArticleDate, type Article } from "../content/articles.ts";
 import { ExternalLink } from "./ExternalLink.tsx";
+import { ViewfinderCorners } from "./ViewfinderCorners.tsx";
 
 export function ArticleCard({ article, loading = "lazy" }: { article: Article; loading?: "eager" | "lazy" }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -8,6 +9,7 @@ export function ArticleCard({ article, loading = "lazy" }: { article: Article; l
   return (
     <ExternalLink className="article-card" href={article.url}>
       <span className="article-card-media">
+        <ViewfinderCorners className="viewfinder-hover" />
         {imageFailed ? null : (
           <img
             src={article.imageSrc}
