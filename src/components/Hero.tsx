@@ -1,6 +1,6 @@
 import { brand, heroActions } from "../content/site.ts";
 import { Logo } from "./Brand.tsx";
-import { InspectedPost } from "./InspectedPost.tsx";
+import { VerificationTrail } from "./VerificationTrail.tsx";
 
 /** Hero copy is always visible. The illustration is decorative and animates once when motion is allowed. */
 export function Hero() {
@@ -22,7 +22,7 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-visual">
-          <InspectedPost />
+          <VerificationTrail />
         </div>
       </div>
     </section>

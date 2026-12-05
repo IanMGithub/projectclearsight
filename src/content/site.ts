@@ -207,7 +207,7 @@ export const pillars = {
       label: "Learn Together",
       title: "Put your thinking into practice.",
       description:
-        "An in-person workshop had 35 registrations and 35 participants, the same number of people who signed up and who came to practice what they saw online.",
+        "ClearSight held an in-person workshop with 35 registrations and 35 participants. Guided activities covered investigating sources, checking context, and comparing evidence, with time to check understanding.",
       available: false,
       url: null,
       internalPath: null,
